@@ -1,5 +1,7 @@
 # Useful Links
-* Bright Computing Live Migration: https://community.brightcomputing.com/question/5d6614ba08e8e81e885f1aa3
+* [Enable live migration in Bright OpenStack](https://community.brightcomputing.com/question/5d6614ba08e8e81e885f1aa1)
+* [How to live migrate CoD clusters in Bright OpenStack](https://community.brightcomputing.com/question/5d6614ba08e8e81e885f1aa3)
+* [What the difference between nova migrate and nova evacuate](https://serverfault.com/questions/759787/openstack-what-the-difference-between-nova-migrate-and-nova-evacuate)
 
 # Identify Running VMs
 Running VMs can be listed for all users by an administrator via the `openstack server list --all-projects` command.
