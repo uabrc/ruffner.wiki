@@ -10,7 +10,7 @@ Configure `libvirtd` in the software image to allow `tcp listening` by editing `
 listen_tls = 0 listen_tcp = tcp_port = "16509"
 ```
 
-Modify `/cm/images/<image>/etc/etc/sysconfig/libvirtd` to add the `--listen` argument
+Modify `/cm/images/<image>/etc/sysconfig/libvirtd` to add the `--listen` argument
 ```shell
 LIBVIRTD_ARGS="--listen"
 ```
