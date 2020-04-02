@@ -1,3 +1,6 @@
+# Useful Links
+* Bright Computing Live Migration: https://community.brightcomputing.com/question/5d6614ba08e8e81e885f1aa3
+
 # Identify Running VMs
 Running VMs can be listed for all users by an administrator via the `openstack server list --all-projects` command.
 
