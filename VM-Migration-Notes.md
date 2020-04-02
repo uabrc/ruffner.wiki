@@ -28,7 +28,14 @@ $ cmsh
 % commit
 
 % home
-% device imageupdate -n 
+% device imageupdate -n n4,n5,n6
+
+% device foreach -n n4,n5,n6 ( services; restart libvirtd; restart openstack-nova-compute )
+```
+
+Verify that `libvirtd` is listening on `16509/tcp`
+```shell
+sudo pdsh -w n4,n5,n6 'netstat -apnt | grep libvirtd'
 ```
 
 # Identify Running VMs
