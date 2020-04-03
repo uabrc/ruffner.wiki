@@ -55,3 +55,19 @@ openstack server list --all-projects --status active -f value -c ID -c Name
 ```shell
 openstack server list --all-projects --status active -f value -c ID --host n1
 ```
+
+# Disable Nova Compute Node for Maintenance
+The following command will disable the `nova-compute` service on the specified node/host.
+
+First, identify the Nova compute nodes
+```shell
+openstack compute service list | grep nova-compute
+
+| 17 | nova-compute     | n4  | default  | enabled | up    | 2020-04-03T20:15:58.000000 |
+| 18 | nova-compute     | n5  | default  | enabled | up    | 2020-04-03T20:15:51.000000 |
+
+```
+
+```shell
+openstack compute service set --disable --disable-reason "Patching and reboot" n4 nova-compute
+```
