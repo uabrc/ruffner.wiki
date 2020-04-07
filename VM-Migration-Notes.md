@@ -7,7 +7,11 @@
 Configure `libvirtd` in the software image to allow `tcp listening` by editing `/cm/images/<image>/etc/libvirt/libvirtd.conf`
 
 ```shell
-listen_tls = 0 listen_tcp = tcp_port = "16509"
+listen_tls = 0
+listen_tcp = 1
+listen_addr = "0.0.0.0"
+## Note: the below setting should not be used in production
+auth_tcp = "none"
 ```
 
 Modify `/cm/images/<image>/etc/sysconfig/libvirtd` to add the `--listen` argument
@@ -15,19 +19,7 @@ Modify `/cm/images/<image>/etc/sysconfig/libvirtd` to add the `--listen` argumen
 LIBVIRTD_ARGS="--listen"
 ```
 
-Next, configure the Nova `live_migration_uri` via Bright CMSH
 ```shell
-$ cmsh
-
-% configurationoverlay
-% use openstackcontrollers
-% customizations
-% add /etc/nova/nova.conf
-% entries
-% add DEFAULT live_migration_uri "qemu+ssh://%s/system"
-% commit
-
-% home
 % device imageupdate -n n4,n5,n6
 
 % device foreach -n n4,n5,n6 ( services; restart libvirtd; restart openstack-nova-compute )
